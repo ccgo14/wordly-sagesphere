@@ -1,7 +1,8 @@
 const searchForm = document.querySelector("#search-form");
-const resultscontainer = document.querySelector('#word-results');
+const resultscontainer = document.querySelector('#wordresults');
+console.log("container check:",resultscontainer);
 const API_URL = 'https://api.dictionaryapi.dev/api/v2/entries/en/';
-async function getuserinputdata(userinput) {
+async function getwordData(userinput) {
     try{
         const response = await fetch (`${API_URL}${userinput}`)
         if (!response.ok) {
@@ -9,24 +10,24 @@ async function getuserinputdata(userinput) {
             return;
         }
         const data = await response.json()
-        const word = data[0].word;
+        const wordData = data[0];
 
-        const meaningHTML = wordDate.meanings.map(meaning => {
+        const meaningHTML = wordData.meanings.map(meaning => {
 
-            const definitionHTML = meaning.definition
-            .map(def =`<li>${def.definition}</li>`)
+            const definitionHTML = meaning.definitions
+            .map(def =>`<li>${def.definition}</li>`)
             .join(""); 
             return`
             <div class ="meaning-section">
-               <h3>${meaning.partofSpeech}</h3>
+               <h3>${meaning.partOfSpeech}</h3>
                <ul>${definitionHTML}</ul>
                </div>
                `;
         }).join("");
         resultscontainer.innerHTML=`
         <div class ="word-card">
-        <h1>${WordData.word.toUpperCase()}</h1>
-        <p class="phonetic">${worddata.phonetic ||""}
+        <h1>${wordData.word.toUpperCase()}</h1>
+        <p class="phonetic">${wordData.phonetic ||""} </p>
         <hr>
         ${meaningHTML}
         </div>
@@ -42,7 +43,7 @@ searchForm.addEventListener('submit', (event) => {
 event.preventDefault()
 const searchTerm = event.target.elements.textInput.value;
 if (searchTerm) {
-    getuserinputdata(searchTerm)
+    getwordData(searchTerm)
 }
 });
 
