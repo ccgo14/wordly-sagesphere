@@ -1,0 +1,6 @@
+:root{
+--owl-blue: #0f172a;
+}
+body{
+    background-color: var(--owl-blue);
+}
