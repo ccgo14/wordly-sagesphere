@@ -1,6 +1,11 @@
 :root{
 --owl-blue: #0f172a;
+--main-text: #fef9e7;
+--secondary-text: #64748b; 
+ --accent-purple: #8b5cf6;
 }
 body{
     background-color: var(--owl-blue);
+    color: var(--main-text);
+     line-height: 1.6;
 }
